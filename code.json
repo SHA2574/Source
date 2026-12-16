@@ -1,0 +1,63 @@
+{
+  "$schema": "https://raw.githubusercontent.com/tachiyomiorg/extensions/master/source-schema.json",
+  "name": "NHentai",
+  "lang": "en",
+  "id": "com.mihonextension.nhentai",
+  "version": 2,
+  "baseUrl": "https://nhentai.net",
+  "systemCover": false,
+  "customCover": true,
+  "description": "NHentai extension for Mihon",
+  "status": 3,
+  "headers": {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36"
+  },
+  "manga": {
+    "page_url_regex": ".*g/[0-9]+.*",
+    "content_url_regex": ".*g/[0-9]+.*"
+  },
+  "pages": {
+    "0": {
+      "selector": "#container img",
+      "url_attribute": "src"
+    }
+  },
+  "search": {
+    "url": "https://nhentai.net/search/?q={query}",
+    "mangas": {
+      "selector": "div.container div.chapter"
+    },
+    "title": {
+      "selector": "a.title"
+    },
+    "url": {
+      "selector": "a",
+      "attribute": "href"
+    },
+    "image": {
+      "selector": "img",
+      "attribute": "data-src"
+    },
+    "summary": {
+      "selector": "span.tags span.category",
+      "text_only": true
+    }
+  },
+  "latest_updates": {
+    "url": "https://nhentai.net/latest/",
+    "mangas": {
+      "selector": "div.container div.chapter"
+    },
+    "title": {
+      "selector": "a.title"
+    },
+    "url": {
+      "selector": "a",
+      "attribute": "href"
+    },
+    "image": {
+      "selector": "img",
+      "attribute": "data-src"
+    }
+  }
+}
